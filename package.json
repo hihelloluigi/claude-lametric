@@ -1,7 +1,7 @@
 {
   "name": "claude-lametric",
   "version": "2.0.0",
-  "description": "Pushes Claude usage stats to a LaMetric Time device via Local Push.",
+  "description": "Show your Claude usage — session %, reset countdown — on a LaMetric Time device.",
   "type": "module",
   "main": "dist/bin/cli.js",
   "bin": {
