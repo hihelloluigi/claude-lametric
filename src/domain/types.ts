@@ -26,6 +26,8 @@ export interface Usage {
 export interface Frame {
   icon?: string;
   text?: string;
+  /** How long the frame stays on screen, in milliseconds (non-scrollable frames only). */
+  duration?: number;
   goalData?: { start: number; current: number; end: number; unit: string };
 }
 
