@@ -1,14 +1,17 @@
 export type AuthMethod = 'auto' | 'oauth' | 'cookie' | 'cli';
 export type ProviderName = 'oauth' | 'cookie' | 'cli';
 
+/** A single usage window (the 5-hour session or the 7-day week). */
+export interface UsageWindow {
+  utilization?: number;
+  resets_at?: string | null;
+  reset_text?: string | null;
+}
+
 /** Shape returned by any usage source before normalization. */
 export interface RawUsage {
-  five_hour?: {
-    utilization?: number;
-    resets_at?: string | null;
-    reset_text?: string | null;
-  };
-  seven_day?: { utilization?: number } | null;
+  five_hour?: UsageWindow;
+  seven_day?: UsageWindow | null;
   _source?: string;
 }
 

@@ -36,4 +36,10 @@ describe('normalise', () => {
     const u = normalise({ five_hour: { utilization: 10, resets_at } }, now);
     expect(u.resetText).toBe('soon');
   });
+
+  it('surfaces reset info from the seven_day window on the five_hour fallback path', () => {
+    const u = normalise({ five_hour: {}, seven_day: { utilization: 50, reset_text: 'Mon 9am' } });
+    expect(u.sessionPct).toBe(50);
+    expect(u.resetText).toBe('Mon 9am');
+  });
 });

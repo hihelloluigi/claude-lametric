@@ -11,13 +11,14 @@ export function normalise(data: RawUsage, now: number = Date.now()): Usage {
   const sevenDay = data.seven_day;
 
   const primary = typeof fiveHour?.utilization === 'number' ? fiveHour : sevenDay;
-  const sessionPct = Math.round((primary && 'utilization' in primary ? primary.utilization : 0) ?? 0);
+  const sessionPct = Math.round(primary?.utilization ?? 0);
   const weekPct =
     typeof sevenDay?.utilization === 'number' ? Math.round(sevenDay.utilization) : null;
 
-  let resetText: string | null = fiveHour?.reset_text ?? null;
+  // Reset info follows the selected primary window (matches the original behavior).
+  let resetText: string | null = primary?.reset_text ?? null;
 
-  const resetsAt: string | null | undefined = fiveHour?.resets_at;
+  const resetsAt = primary?.resets_at;
   if (!resetText && resetsAt) {
     const diffMs = new Date(resetsAt).getTime() - now;
     if (diffMs > 0) {
