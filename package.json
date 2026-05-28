@@ -4,7 +4,9 @@
   "description": "Pushes Claude usage stats to a LaMetric Time device via Local Push.",
   "type": "module",
   "main": "dist/bin/cli.js",
-  "bin": { "claude-lametric": "dist/bin/cli.js" },
+  "bin": {
+    "claude-lametric": "dist/bin/cli.js"
+  },
   "scripts": {
     "build": "tsc",
     "dev": "tsx watch bin/cli.ts",
@@ -16,7 +18,9 @@
     "test:watch": "vitest",
     "postinstall": "node scripts/postinstall.mjs"
   },
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "dotenv": "^16.4.5",
     "node-pty": "^1.1.0",
@@ -24,6 +28,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "@types/sql.js": "^1.4.11",
     "eslint": "^9.17.0",
     "prettier": "^3.4.0",
     "tsx": "^4.19.0",
