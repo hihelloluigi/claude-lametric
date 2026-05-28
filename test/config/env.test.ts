@@ -7,7 +7,7 @@ describe('loadConfig', () => {
   it('parses a valid environment with defaults', () => {
     const cfg = loadConfig(base);
     expect(cfg.pushUrl).toBe('https://cloud/widget');
-    expect(cfg.intervalSec).toBe(60);
+    expect(cfg.intervalSec).toBe(300);
     expect(cfg.authMethod).toBe('auto');
     expect(cfg.lametricApiKey).toBe('KEY');
   });

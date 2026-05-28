@@ -32,7 +32,7 @@ export class Runner {
       const usage = normalise(raw);
       logger.info(
         'usage',
-        `session ${usage.sessionPct}% | reset ${usage.resetText ?? 'N/A'} | week ${usage.weekPct ?? 'N/A'}%`,
+        `session ${usage.sessionPct}% | reset ${usage.resetText ?? 'N/A'}`,
       );
       await client.push(buildFrames(usage));
     } catch (e) {

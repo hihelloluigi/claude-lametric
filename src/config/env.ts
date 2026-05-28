@@ -10,7 +10,7 @@ export function loadConfig(env: Env = process.env): Config {
   const pushUrl = env.PUSH_URL;
   if (!pushUrl) throw new Error('PUSH_URL is required (set it in .env)');
 
-  const intervalSec = parseInt(env.INTERVAL_SEC ?? '60', 10);
+  const intervalSec = parseInt(env.INTERVAL_SEC ?? '300', 10);
   if (!Number.isInteger(intervalSec) || intervalSec < 1) {
     throw new Error('INTERVAL_SEC must be a positive integer');
   }
