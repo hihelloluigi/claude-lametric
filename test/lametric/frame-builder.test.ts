@@ -22,6 +22,14 @@ describe('buildFrames', () => {
     expect(frames[1]!.duration!).toBeLessThan(frames[0]!.duration!);
   });
 
+  it('never exceeds the LaMetric 10s per-frame duration cap', () => {
+    // My Data DIY rejects any duration over 10000ms ("Not fit conditions").
+    const frames = buildFrames({ sessionPct: 50, weekPct: null, resetText: '1h 5m' });
+    for (const frame of frames) {
+      if (frame.duration !== undefined) expect(frame.duration).toBeLessThanOrEqual(10_000);
+    }
+  });
+
   it('omits the weekly-usage frame even when weekPct is present', () => {
     const frames = buildFrames({ sessionPct: 10, weekPct: 72, resetText: '5m' });
     expect(frames).toHaveLength(2);

@@ -1,9 +1,15 @@
 import type { Frame, Usage } from '../domain/types.js';
 import { ICON_CLAUDE, ICON_CLOCK } from './icons.js';
+import { clampDuration } from './frame-spec.js';
 
 // How long each frame stays on screen, in milliseconds. The device adds ~2s of
 // transition/timer overhead on top. The session % lingers; the reset window flashes by.
-const SESSION_FRAME_MS = 8000;
+//
+// My Data DIY caps `duration` at 10s — anything larger is rejected with
+// "Failed to validate key duration -> Not fit conditions". We pin the session
+// frame to that maximum; clampDuration is a backstop against a future edit.
+// Spec: https://help.lametric.com/support/solutions/articles/6000225467-my-data-diy
+const SESSION_FRAME_MS = 10_000;
 const RESET_FRAME_MS = 3000;
 
 /**
@@ -18,12 +24,12 @@ export function buildFrames({ sessionPct, resetText }: Usage): Frame[] {
     {
       icon: ICON_CLAUDE,
       goalData: { start: 0, current: sessionPct, end: 100, unit: '%' },
-      duration: SESSION_FRAME_MS,
+      duration: clampDuration(SESSION_FRAME_MS),
     },
   ];
 
   if (resetText) {
-    frames.push({ icon: ICON_CLOCK, text: resetText, duration: RESET_FRAME_MS });
+    frames.push({ icon: ICON_CLOCK, text: resetText, duration: clampDuration(RESET_FRAME_MS) });
   }
 
   return frames;

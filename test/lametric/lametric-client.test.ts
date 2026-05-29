@@ -39,6 +39,17 @@ describe('LaMetricClient', () => {
     expect((init.headers as Record<string, string>)['X-Access-Token']).toBe('TOK');
   });
 
+  it('validates frames against the DIY spec before sending, without calling fetch', async () => {
+    const fetchMock = vi.fn(async () => okResponse());
+    const client = new LaMetricClient(
+      { pushUrl: 'http://d/api/v2/x', lametricApiKey: 'KEY', intervalSec: 60, authMethod: 'auto' },
+      { fetch: fetchMock, logger: silentLogger },
+    );
+
+    await expect(client.push([{ text: 'too long', duration: 30_000 }])).rejects.toThrow(/duration/i);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it('throws with status and body on a non-ok response', async () => {
     const fetchMock = vi.fn(
       async () => ({ ok: false, status: 401, text: async () => 'Authorization is required' }) as Response,

@@ -1,5 +1,6 @@
 import type { Config, Frame } from '../domain/types.js';
 import type { Logger } from '../shared/logger.js';
+import { validateFrames } from './frame-spec.js';
 
 type FetchFn = (url: string, init: RequestInit) => Promise<Response>;
 
@@ -25,6 +26,9 @@ export class HttpLaMetricClient implements LaMetricClient {
   ) {}
 
   async push(frames: Frame[]): Promise<void> {
+    // Fail fast with a precise message instead of the device's opaque 400.
+    validateFrames(frames);
+
     const headers: Record<string, string> = {
       Accept: 'application/json',
       'Content-Type': 'application/json',

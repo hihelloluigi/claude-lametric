@@ -26,9 +26,11 @@ export interface Usage {
 export interface Frame {
   icon?: string;
   text?: string;
-  /** How long the frame stays on screen, in milliseconds (non-scrollable frames only). */
+  /** How long the frame stays on screen, in ms (non-scrollable frames only; max 10000). */
   duration?: number;
   goalData?: { start: number; current: number; end: number; unit: string };
+  /** Spike-chart frame: integer values, scaled automatically by the device. */
+  chartData?: number[];
 }
 
 export interface Config {
