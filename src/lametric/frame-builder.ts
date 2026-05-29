@@ -12,14 +12,19 @@ import { clampDuration } from './frame-spec.js';
 const SESSION_FRAME_MS = 10_000;
 const RESET_FRAME_MS = 3000;
 
+interface BuildOptions {
+  /** Emit only the session frame, so the device shows one static frame (no auto-cycle). */
+  singleFrame?: boolean;
+}
+
 /**
  * Builds the My Data DIY `frames` array:
  *   Frame 1 — session usage as a goal progress bar (shown longer), Claude icon
- *   Frame 2 — reset countdown (shown briefly), if known
+ *   Frame 2 — reset countdown (shown briefly), if known and not in single-frame mode
  *
  * The weekly-usage frame is intentionally omitted for now.
  */
-export function buildFrames({ sessionPct, resetText }: Usage): Frame[] {
+export function buildFrames({ sessionPct, resetText }: Usage, opts: BuildOptions = {}): Frame[] {
   const frames: Frame[] = [
     {
       icon: ICON_CLAUDE,
@@ -28,7 +33,7 @@ export function buildFrames({ sessionPct, resetText }: Usage): Frame[] {
     },
   ];
 
-  if (resetText) {
+  if (resetText && !opts.singleFrame) {
     frames.push({ icon: ICON_CLOCK, text: resetText, duration: clampDuration(RESET_FRAME_MS) });
   }
 

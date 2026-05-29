@@ -39,4 +39,6 @@ export interface Config {
   pushToken?: string;
   intervalSec: number;
   authMethod: AuthMethod;
+  /** Push only the session-usage frame (no reset frame), so the device doesn't auto-cycle. */
+  singleFrame?: boolean;
 }

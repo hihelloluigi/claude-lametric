@@ -23,6 +23,8 @@ export function loadConfig(env: Env = process.env): Config {
   const lametricApiKey = env.LAMETRIC_API_KEY || undefined;
   const pushToken = env.PUSH_TOKEN || undefined;
 
+  const singleFrame = /^(true|1)$/i.test(env.SINGLE_FRAME ?? '');
+
   if (LOCAL_API_RE.test(pushUrl) && !lametricApiKey && !pushToken) {
     throw new Error(
       'Local device PUSH_URL requires LAMETRIC_API_KEY (Basic auth "dev:<key>"). ' +
@@ -30,5 +32,5 @@ export function loadConfig(env: Env = process.env): Config {
     );
   }
 
-  return { pushUrl, lametricApiKey, pushToken, intervalSec, authMethod };
+  return { pushUrl, lametricApiKey, pushToken, intervalSec, authMethod, singleFrame };
 }

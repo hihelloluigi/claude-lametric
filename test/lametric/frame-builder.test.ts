@@ -30,6 +30,12 @@ describe('buildFrames', () => {
     }
   });
 
+  it('emits only the session frame in single-frame mode, even with a reset', () => {
+    const frames = buildFrames({ sessionPct: 10, weekPct: null, resetText: '2h 14m' }, { singleFrame: true });
+    expect(frames).toHaveLength(1);
+    expect(frames[0]).toMatchObject({ icon: ICON_CLAUDE, goalData: { current: 10 } });
+  });
+
   it('omits the weekly-usage frame even when weekPct is present', () => {
     const frames = buildFrames({ sessionPct: 10, weekPct: 72, resetText: '5m' });
     expect(frames).toHaveLength(2);

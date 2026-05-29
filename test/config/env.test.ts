@@ -24,6 +24,13 @@ describe('loadConfig', () => {
     expect(() => loadConfig({ ...base, INTERVAL_SEC: '0' })).toThrow('INTERVAL_SEC');
   });
 
+  it('parses SINGLE_FRAME (defaulting to false)', () => {
+    expect(loadConfig(base).singleFrame).toBe(false);
+    expect(loadConfig({ ...base, SINGLE_FRAME: 'true' }).singleFrame).toBe(true);
+    expect(loadConfig({ ...base, SINGLE_FRAME: '1' }).singleFrame).toBe(true);
+    expect(loadConfig({ ...base, SINGLE_FRAME: 'false' }).singleFrame).toBe(false);
+  });
+
   it('requires a key for a local device URL', () => {
     expect(() =>
       loadConfig({ PUSH_URL: 'http://192.168.2.26:8080/api/v2/widget/update/x/y' }),

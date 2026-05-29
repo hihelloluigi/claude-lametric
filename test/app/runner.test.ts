@@ -29,6 +29,27 @@ describe('Runner.tick', () => {
     expect(client.push).toHaveBeenCalledOnce();
   });
 
+  it('pushes only one frame when SINGLE_FRAME is configured', async () => {
+    const provider: UsageProvider = {
+      name: 'oauth',
+      isAvailable: () => true,
+      fetch: async () => ({ five_hour: { utilization: 40, reset_text: '2h' } }),
+    };
+    const push = vi.fn(async () => {});
+    const client: LaMetricClient = { push };
+    const runner = new Runner({
+      config: { ...config, singleFrame: true },
+      providers: [provider],
+      client,
+      logger: silent,
+    });
+
+    await runner.tick();
+
+    expect(push).toHaveBeenCalledOnce();
+    expect((push.mock.calls[0]![0] as unknown[]).length).toBe(1);
+  });
+
   it('skips overlapping ticks while one is in flight', async () => {
     const gate = deferred<void>();
     const provider: UsageProvider = {

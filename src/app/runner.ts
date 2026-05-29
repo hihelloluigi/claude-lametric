@@ -34,7 +34,7 @@ export class Runner {
         'usage',
         `session ${usage.sessionPct}% | reset ${usage.resetText ?? 'N/A'}`,
       );
-      await client.push(buildFrames(usage));
+      await client.push(buildFrames(usage, { singleFrame: config.singleFrame }));
     } catch (e) {
       this.deps.logger.error('error', (e as Error).message);
     } finally {
