@@ -120,6 +120,7 @@ bin/cli.ts   composition root (wires everything together)
 | `PUSH_TOKEN` | no | Legacy cloud push access token (sent as `X-Access-Token`) |
 | `INTERVAL_SEC` | no (default 300) | Refresh interval in seconds. **300 (5 min) is recommended** — see note below. |
 | `AUTH_METHOD` | no (default auto) | `auto` \| `oauth` \| `cookie` \| `cli` |
+| `SINGLE_FRAME` | no (default false) | `true`/`1` pushes only the session-usage frame (no reset frame), so the device shows one static frame instead of auto-cycling |
 
 > **Pick a sane interval.** The Claude usage endpoint rate-limits frequent polling, so short intervals (like 60s) can trigger `429 Too Many Requests` after a few minutes. Use **`INTERVAL_SEC=300`** (5 minutes). The numbers track a 5-hour session window and a 7-day week, so polling more often adds no real freshness.
 
